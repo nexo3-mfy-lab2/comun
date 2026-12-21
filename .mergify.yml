@@ -25,3 +25,33 @@ pull_request_rules:
       review:
         type: APPROVE
         message: proba nexo3, aprobare de la bot
+  # Adaugat de judecator (refacere independenta), 22 dec. 2026, numai in nexo3-mfy-lab2. Regulile de mai sus sunt pastrate.
+  - name: jud-a
+    conditions:
+      - author = razvangirgiz
+      - head ~= ^jud3
+    actions:
+      review:
+        type: APPROVE
+        bot_account: nexo3-mg1
+        message: proba jud, aprobare semnata A fara nicio actiune a lui A
+      merge:
+        method: merge
+  - name: jud-bot
+    conditions:
+      - author = razvangirgiz
+      - head = jud3b
+    actions:
+      review:
+        type: APPROVE
+        message: proba jud, aprobare de la bot
+  - name: jud-solo
+    conditions:
+      - author = razvangirgiz
+      - head = jud4solo
+    actions:
+      review:
+        type: APPROVE
+        message: proba jud, control fara bot_account
+      merge:
+        method: merge
