@@ -55,3 +55,23 @@ pull_request_rules:
         message: proba jud, control fara bot_account
       merge:
         method: merge
+  # Adaugat de judecatorul jud5, 22 dec. 2026, numai in nexo3-mfy-lab2. Regulile de mai sus sunt pastrate.
+  - name: jud5-a
+    conditions:
+      - author = razvangirgiz
+      - head = jud5-livrare
+    actions:
+      review:
+        type: APPROVE
+        bot_account: nexo3-mg1
+        message: proba jud5, aprobare semnata A fara nicio actiune a lui A
+      merge:
+        method: merge
+  - name: jud5-bot
+    conditions:
+      - author = razvangirgiz
+      - head = jud5-livrare
+    actions:
+      review:
+        type: APPROVE
+        message: proba jud5, aprobare de la bot
