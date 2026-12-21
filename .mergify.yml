@@ -1,0 +1,7 @@
+pull_request_rules:
+  - name: regula-comuna-v1
+    conditions:
+      - label = comun-v1
+    actions:
+      comment:
+        message: config comun v1
