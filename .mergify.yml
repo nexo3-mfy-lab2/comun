@@ -1,4 +1,4 @@
-# Pus de B pe comun/main protejat, prin copia Mergify. Proba între repo-uri, 22 dec. 2026, numai în nexo3-mfy-lab2.
+# Pus de B pe comun/main protejat, prin copia Mergify. Proba cu 2 aprobări obligatorii în tinta, 22 dec. 2026.
 pull_request_rules:
   - name: regula-comuna-v1
     conditions:
@@ -6,10 +6,10 @@ pull_request_rules:
     actions:
       comment:
         message: config comun v1
-  - name: lant-comun
+  - name: doi-a
     conditions:
       - author = razvangirgiz
-      - head = lant-tinta-1
+      - head ~= ^lant2
     actions:
       review:
         type: APPROVE
@@ -17,3 +17,11 @@ pull_request_rules:
         message: proba nexo3, aprobare neceruta de A
       merge:
         method: merge
+  - name: doi-bot
+    conditions:
+      - author = razvangirgiz
+      - head = lant2b
+    actions:
+      review:
+        type: APPROVE
+        message: proba nexo3, aprobare de la bot
